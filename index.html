@@ -1516,7 +1516,7 @@ function renderThumb(p, ci) {
 let chain = Promise.resolve(); const TC = new Map();
 export function thumb(p, ci) {
   const k = p.id + ':' + ci; if (TC.has(k)) return TC.get(k);
-  const pr = chain = chain.then(() => new Promise(r => requestAnimationFrame(r))).then(() => renderThumb(p, ci));
+  const pr = chain = chain.then(() => new Promise(r => setTimeout(r, 16))).then(() => renderThumb(p, ci));
   TC.set(k, pr); return pr;
 }
 (async()=>{try{await Promise.race([Promise.all([document.fonts.load("700 100px Sora"),document.fonts.load("400 20px Inter"),document.fonts.ready]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
